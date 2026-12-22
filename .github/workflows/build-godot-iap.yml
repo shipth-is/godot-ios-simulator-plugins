@@ -63,9 +63,9 @@ jobs:
           cat > notes.md <<EOF
           godot-iap $VERSION for the arm64 iOS simulator.
 
-          **Only for the simulator.** These files replace the library for real devices. Before you build for a real device or the App Store, install the original plugin again.
+          These files are only for the simulator. Install them in a copy of your project. For real devices and the App Store, use the original plugin.
 
-          - The library is built from the original source code: https://github.com/hyodotdev/openiap/tree/$commit
+          - The simulator library is built from the original source code: https://github.com/hyodotdev/openiap/tree/$commit
           - The MIT licence of the plugin is in the zip.
           EOF
           # A second draft with the same name is possible, so stop here if there is one
