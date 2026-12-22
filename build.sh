@@ -57,14 +57,15 @@ own_objects=$(
 )
 
 for variant in release debug; do
-  # 3. Build the simulator library
+  # 3. Build the simulator library. EFFECTIVE_PLATFORM_NAME is for Macs with no simulators for this Xcode, such as
+  # GitHub's. Xcode then chooses Mac Catalyst, and looks for the Swift packages in the wrong folder.
   flags=()
   [ $variant = release ] || flags=('GCC_PREPROCESSOR_DEFINITIONS=$(inherited) DEBUG_ENABLED=1')
   log=$build/$variant.log
   echo "Building $name $version, $variant"
   xcodebuild archive -project "$src/ios/plugin.xcodeproj" -scheme "${module}_plugin" -sdk iphonesimulator \
     -archivePath "$build/$variant.xcarchive" -derivedDataPath "$build/derived" \
-    ARCHS=arm64 SKIP_INSTALL=NO GODOT_DIR="$work/godot" SWIFT_VERSION="$swift" ${flags[@]+"${flags[@]}"} \
+    ARCHS=arm64 SKIP_INSTALL=NO EFFECTIVE_PLATFORM_NAME=-iphonesimulator GODOT_DIR="$work/godot" SWIFT_VERSION="$swift" ${flags[@]+"${flags[@]}"} \
     > "$log" 2>&1 || { grep -E '(error|xcodebuild): ' "$log" | sort -u | cut -c1-500 >&2 || true; fail "the $variant build failed, see $log"; }
   mkdir "$build/$variant"
   library=$build/$variant/$name.a
