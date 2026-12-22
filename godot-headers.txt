@@ -1,3 +1,4 @@
 # The Godot headers that the plugins need, from https://github.com/godot-mobile-plugins/godot-headers/releases
 # Godot version, SHA-256 of the zip
 4.7-rc2  6502a3959bc85beb12149eb4e6a386a749645b0045ecb23acb1ec4756304c7de
+4.7-beta1  4cf3fb95c5c42096814e664b52ad1348b7a00316902049cb49822d3d979f2278
