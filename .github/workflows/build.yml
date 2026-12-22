@@ -33,7 +33,7 @@ jobs:
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.1.1.app/Contents/Developer
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -46,7 +46,7 @@ jobs:
       - name: Checksum
         run: cd work/out && shasum -a 256 *.zip | tee SHA256SUMS.txt
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ inputs.name }}-${{ inputs.version }}
           path: work/out/
@@ -64,4 +64,10 @@ jobs:
           - The simulator library is built from https://github.com/$repo/tree/$commit
           - The plugin's MIT license is in the zip.
           EOF
+          # A second draft with the same name is possible, so stop here if there is one
+          releases=$(gh release list --limit 200 --json tagName --jq '.[].tagName')
+          if grep -qxF "$NAME-$VERSION" <<< "$releases"; then
+            echo "error: there is already a release $NAME-$VERSION. Delete it first." >&2
+            exit 1
+          fi
           gh release create "$NAME-$VERSION" work/out/* --draft --target "$GITHUB_SHA" --title "$NAME $VERSION" --notes-file notes.md
