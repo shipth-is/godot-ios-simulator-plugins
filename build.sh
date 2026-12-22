@@ -65,7 +65,7 @@ for variant in release debug; do
   xcodebuild archive -project "$src/ios/plugin.xcodeproj" -scheme "${module}_plugin" -sdk iphonesimulator \
     -archivePath "$build/$variant.xcarchive" -derivedDataPath "$build/derived" \
     ARCHS=arm64 SKIP_INSTALL=NO GODOT_DIR="$work/godot" SWIFT_VERSION="$swift" ${flags[@]+"${flags[@]}"} \
-    > "$log" 2>&1 || { grep -E 'error|xcodebuild:' "$log" | sort -u | head -20 >&2; fail "the $variant build failed, see $log"; }
+    > "$log" 2>&1 || { grep -E '(error|xcodebuild): ' "$log" | sort -u | cut -c1-500 >&2 || true; fail "the $variant build failed, see $log"; }
   mkdir "$build/$variant"
   library=$build/$variant/$name.a
   mv "$build/$variant.xcarchive/Products/usr/local/lib/lib${module}_plugin.a" "$library"
