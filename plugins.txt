@@ -1,0 +1,3 @@
+# The plugins that build.sh can build. One line per plugin version:
+# name, version, Godot version, repo, commit of the version tag, SHA-256 of the author's iOS zip
+SharePlugin  6.0  4.7  godot-mobile-plugins/godot-share  d7ce56f8251f32899ef0ee7669b1d5c6f9d7cc56  20d88bcd2b249b29845e20172b18c1732df2f39c43211a8ea8e705e9366b40b0
