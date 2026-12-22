@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the arm64 simulator library of one plugin, and adds it to the xcframeworks from the author's release.
+# Builds the arm64 simulator library of one plugin, and adds it to the xcframeworks from the original plugin.
 # The device library does not change. Runs on a Mac with Xcode.
 #   ./build.sh SharePlugin 6.0
 # The result is work/out/<name>-iOS-simulator-v<version>.zip
@@ -25,19 +25,19 @@ download() {
   echo "$3  $2" | shasum -a 256 -c - > /dev/null || { rm -f "$2"; fail "wrong checksum: $1"; }
 }
 
-# 1. The author's release and source code
+# 1. The original plugin and its source code
 zip=work/downloads/$name-iOS-v$version.zip
 download "https://github.com/$repo/releases/download/v$version/$name-iOS-v$version.zip" "$zip" "$release_sha"
 unzip -q "$zip" -d "$release"
 # ios/plugins, or ios/plugins/<name> in newer versions. Our zip must use the same folder.
 folder=$(cd "$release/res" && dirname "$(find ios/plugins -name "$name.release.xcframework")")
-[ "$folder" != . ] || fail "no $name.release.xcframework in the author's zip"
+[ "$folder" != . ] || fail "no $name.release.xcframework in the original zip"
 mkdir -p "$package/$folder"
 git -C "$src" init -q
 git -C "$src" fetch -q --depth 1 "https://github.com/$repo.git" "$commit"
 git -C "$src" checkout -q FETCH_HEAD
 
-# 2. The Godot headers for the version in the author's settings
+# 2. The Godot headers for the version in the settings of the plugin
 setting() { cat "$src"/common/config/*.properties "$src/ios/config/ios.properties" | sed -n "s/^$1=//p" | head -1; }
 godot=$(setting godotVersion)-$(setting godotReleaseType)
 module=$(setting pluginModuleName)
@@ -76,7 +76,7 @@ for variant in release debug; do
     grep -qxF "$object" <<< "$own_objects" || xcrun ar -d "$library" "$object"
   done < "$build/$variant.objects"
 
-  # 4. Put the author's device library and our simulator library in one xcframework
+  # 4. Put the original device library and our simulator library in one xcframework
   xcodebuild -create-xcframework \
     -library "$release/res/$folder/$name.$variant.xcframework/ios-arm64/$name.a" -library "$library" \
     -output "$package/$folder/$name.$variant.xcframework" > /dev/null

@@ -66,9 +66,9 @@ jobs:
           cat > notes.md <<EOF
           $NAME $VERSION for Godot $godot, with an added arm64 library for the iOS simulator.
 
-          - The device library is the author's file, unchanged.
-          - The simulator library is built from https://github.com/$repo/tree/$commit
-          - The plugin's MIT license is in the zip.
+          - The library for real devices is the same file as in the original plugin.
+          - The library for the simulator is built from the original source code: https://github.com/$repo/tree/$commit
+          - The MIT licence of the plugin is in the zip.
           EOF
           # A second draft with the same name is possible, so stop here if there is one
           releases=$(gh release list --limit 200 --json tagName --jq '.[].tagName')

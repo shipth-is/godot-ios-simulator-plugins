@@ -1,5 +1,5 @@
 #!/bin/bash
-# Checks a zip that build.sh made, against the author's release. Run it after build.sh, on a Mac.
+# Checks a zip that build.sh made, against the original plugin. Run it after build.sh, on a Mac.
 #   ./check.sh SharePlugin 6.0
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -7,17 +7,17 @@ fail() { echo "error: $*" >&2; exit 1; }
 [ $# = 2 ] || fail "usage: ./check.sh <name> <version>"
 name=$1 version=$2
 ours=work/out/$name-iOS-simulator-v$version.zip
-author=work/downloads/$name-iOS-v$version.zip
-for zip in "$ours" "$author"; do [ -f "$zip" ] || fail "no $zip, run build.sh first"; done
+original=work/downloads/$name-iOS-v$version.zip
+for zip in "$ours" "$original"; do [ -f "$zip" ] || fail "no $zip, run build.sh first"; done
 
 dir=$(mktemp -d)
 trap 'rm -rf "$dir"' EXIT
 unzip -q "$ours" -d "$dir/ours"
-unzip -q "$author" -d "$dir/author"
+unzip -q "$original" -d "$dir/original"
 
-# Our files must be in the same folder as the author's, or they do not replace them
-folder=$(cd "$dir/author/res" && dirname "$(find ios/plugins -name "$name.release.xcframework")")
-[ -s "$dir/ours/$folder/$name-LICENSE.txt" ] || fail "no license"
+# Our files must be in the same folder as the original files, or they do not replace them
+folder=$(cd "$dir/original/res" && dirname "$(find ios/plugins -name "$name.release.xcframework")")
+[ -s "$dir/ours/$folder/$name-LICENSE.txt" ] || fail "no licence"
 objects() { xcrun ar -t "$1" | grep '\.o$' | sort; }
 
 for variant in release debug; do
@@ -26,8 +26,8 @@ for variant in release debug; do
   simulator=$framework/ios-arm64-simulator/$name.a
   [ -f "$simulator" ] || fail "$variant: no simulator library"
 
-  cmp "$device" "$dir/author/res/$folder/$name.$variant.xcframework/ios-arm64/$name.a" ||
-    fail "$variant: the device library is not the author's file"
+  cmp "$device" "$dir/original/res/$folder/$name.$variant.xcframework/ios-arm64/$name.a" ||
+    fail "$variant: the device library is not the original file"
 
   [ "$(xcrun lipo -archs "$simulator")" = arm64 ] || fail "$variant: the simulator library is not arm64"
 
