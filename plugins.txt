@@ -6,3 +6,4 @@ NotificationSchedulerPlugin  6.0  4.7  godot-mobile-plugins/godot-notification-s
 AdmobPlugin  7.0  4.7  godot-mobile-plugins/godot-admob  4b4ddceab0be81f0dcb12a6313038dba6cf9eacf  96aada90e397e54ecd7c60676a44bc06b5ead17998302b4cf179851e1f90b3cc
 SharePlugin  6.1  4.8  godot-mobile-plugins/godot-share  80b7a468a770bd1394ffc9f2fd6be9c9b56cef23  8657cd0c92051ca5f13d08f2bcde511a7f38e02a0bffa3913b0f080b9f3fc034
 InappReviewPlugin  5.4  4.8  godot-mobile-plugins/godot-inapp-review  4008a021781d28e188090d535f9291d1acd9c87b  c245167d474b834ca817031a3a2cb2db2a48ed689f9696c9e480508547796b1e
+NotificationSchedulerPlugin  6.1  4.8  godot-mobile-plugins/godot-notification-scheduler  1a67c642b9f06b031c05787654f6a495d2ff8333  9222b4822769b0b47e54bc790fcfe4fbcc8c3743594b24f1835f7f40c31a777b
