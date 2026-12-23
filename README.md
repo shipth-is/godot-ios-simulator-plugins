@@ -19,8 +19,10 @@ Download the release for your exact plugin version:
 
 | Plugin | Version | Godot | Release |
 |--------|---------|-------|---------|
-| [AdMob](https://github.com/godot-mobile-plugins/godot-admob) | 7.0 | 4.7 | [AdmobPlugin-7.0](https://github.com/shipth-is/godot-ios-simulator-plugins/releases/tag/AdmobPlugin-7.0) |
+| [AdMob](https://github.com/godot-mobile-plugins/godot-admob) | 7.1 | 4.8 | [AdmobPlugin-7.1](https://github.com/shipth-is/godot-ios-simulator-plugins/releases/tag/AdmobPlugin-7.1) |
+| | 7.0 | 4.7 | [AdmobPlugin-7.0](https://github.com/shipth-is/godot-ios-simulator-plugins/releases/tag/AdmobPlugin-7.0) |
 | [godot-iap](https://github.com/hyodotdev/openiap/tree/main/libraries/godot-iap) | 4.7.0 | 4.3 or newer | [godot-iap-4.7.0](https://github.com/shipth-is/godot-ios-simulator-plugins/releases/tag/godot-iap-4.7.0) |
+| | 4.6.3 | 4.3 or newer | [godot-iap-4.6.3](https://github.com/shipth-is/godot-ios-simulator-plugins/releases/tag/godot-iap-4.6.3) |
 | | 4.6.2 | 4.3 or newer | [godot-iap-4.6.2](https://github.com/shipth-is/godot-ios-simulator-plugins/releases/tag/godot-iap-4.6.2) |
 | [In-App Review](https://github.com/godot-mobile-plugins/godot-inapp-review) | 5.4 | 4.8 | [InappReviewPlugin-5.4](https://github.com/shipth-is/godot-ios-simulator-plugins/releases/tag/InappReviewPlugin-5.4) |
 | | 5.3 | 4.7 | [InappReviewPlugin-5.3](https://github.com/shipth-is/godot-ios-simulator-plugins/releases/tag/InappReviewPlugin-5.3) |

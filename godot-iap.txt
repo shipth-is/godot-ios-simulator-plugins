@@ -1,4 +1,5 @@
 # The godot-iap versions that build-godot-iap.sh can build. One line per version:
 # version, commit of the version tag, commit of SwiftGodot (from the plugin's Makefile), SHA-256 of the original zip
 4.6.2  5cb44437f9070ac6ae334834e00a555e6bbe6587  2b0e39dc1c23454408f83c0a83ddf9c2516624c0  bf977e6e6e1e4c0c668859f9078739da561638b88f9be1c33b0e149173a082df
+4.6.3  5911dfb6713a1aacb89a0a6c734068e18c965055  2b0e39dc1c23454408f83c0a83ddf9c2516624c0  ef6648a8b4e178b94b5b25dd9b7ac8791fdbda4909658792a0dfe1680ef31301
 4.7.0  565682ce0c0b0f69e0b699504e2641da72017dd5  2b0e39dc1c23454408f83c0a83ddf9c2516624c0  5941edaf224ba0a3a41a15c7474fb9f8646622adfdc0dd354977a1f045dcbd32
