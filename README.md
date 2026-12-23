@@ -85,4 +85,6 @@ If you have a problem with a plugin on a real device, please report it in the re
 
 ## Licence
 
-Each plugin has an MIT licence. The licence is in each zip.
+The scripts in this repo have an MIT licence. See [LICENSE.txt](LICENSE.txt).
+
+Each plugin has its own MIT licence. The licence is in each zip.
